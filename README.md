@@ -1,16 +1,49 @@
-# React + Vite
+# UrbanWatch 🏙️
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A role-based civic issue tracking web app built with React. Citizens report problems, engineers resolve them, admins manage everything — all in one place.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What it does
 
-## React Compiler
+- **Citizens** report civic issues (potholes, waterlogging, broken streetlights) with location, category, and severity. Issues show up on a live map.
+- **Engineers** get assigned tickets, update their status, and post progress notes.
+- **Admins** manage all issues, assign engineers manually or automatically, handle wards, and monitor workloads.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
+## Tech stack
+- React 19 + Vite
+- React Router DOM — role-based routing and protected pages
+- React-Leaflet — interactive OpenStreetMap issue map
+- React Hot Toast — notifications
+- localStorage — no backend, all state persists in the browser
+---
 
-## Expanding the ESLint configuration
+## Getting started
+```bash
+git clone https://github.com/your-username/urbanwatch.git
+cd urbanwatch
+npm install
+npm run dev
+```
+Open `http://localhost:5173` in your browser.
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project structure
+```
+src/
+├── context/        # AuthContext — global auth state
+├── components/     # ProtectedRoute, IssueMap
+├── pages/          # Login, CitizenDashboard, AdminDashboard, Dashboard
+└── mock/           # localData.js — mock database + all CRUD logic
+```
+
+---
+## Notes
+
+- This is a frontend-only prototype. There is no backend or real database.
+- Resetting demo data can be done from the Admin dashboard.
+- Map is centered  by default.
+
+---
+> Built for BCSE203E – Web Programming | VIT | Winter Semester 2025–26
